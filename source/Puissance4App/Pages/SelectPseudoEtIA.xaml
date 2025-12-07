@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:views="clr-namespace:Puissance4App.Views"
+             xmlns:convertrs="clr-namespace:Puissance4App.Converters"
+             x:Class="Puissance4App.Pages.SelectPseudoEtIA"
+             Title="SelectPseudoEtIA"
+             Shell.NavBarIsVisible="False">
+    <ContentPage.Resources>
+        <convertrs:AILevelToStringConverter x:Key="LevelToString"></convertrs:AILevelToStringConverter>
+    </ContentPage.Resources>
+    <Grid
+    BackgroundColor="{AppThemeBinding Light={StaticResource FondAppliJour}, Dark={StaticResource FondAppliNuit}}"
+    RowDefinitions="*,3*">
+        <views:Logo Grid.Row="0"/>
+        <views:Retour Grid.Row="0"/>
+        <Grid ColumnDefinitions="*,*,*"
+          Grid.Row="1">
+            <Grid RowDefinitions="Auto,4*,auto"
+              Grid.Column="0">
+                <Border Grid.Row="0"
+                    Margin="10"
+                    Padding="10"
+                    StrokeShape="RoundRectangle 40,100,40,100"
+                    StrokeThickness="0"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource FondTexteRougeJour}, Dark={StaticResource FondTexteRougeNuit}}">
+                    <Entry Text="{Binding Pseudo1}"
+                       Placeholder="Player1"
+                       HorizontalOptions="Center"
+                       FontSize="Medium"
+                       TextColor="{AppThemeBinding Light={StaticResource TexteFonceJour}, Dark={StaticResource TexteFonceNuit}}"/>
+                </Border>
+
+                <Image x:Name="ImagePlayer1" Source="{Binding SelectedCharacter1}" Grid.Row="1" Margin="10" />
+                <Border Style="{StaticResource borderButtonHome}" Grid.Row="2">
+                    <Button Style="{StaticResource buttonHome2}" Text="Changer perso" Clicked="ChangeCharacter1Clicked" Grid.Row="2"/>
+                </Border>
+            </Grid>
+
+            <Grid RowDefinitions="*, Auto"
+              Grid.Column="1">
+                <Label Text="VS"
+                   Margin="10"
+                   FontSize="100"
+                   Grid.Row="0"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"/>
+                <Border Style="{StaticResource borderButtonHome}" Grid.Row="1">
+                    <Button Style="{StaticResource buttonHome}" Text="Jouer" Clicked="PlayClicked" />
+                </Border>
+            </Grid>
+
+            <Grid RowDefinitions="Auto,4*,auto"
+              Grid.Column="2">
+                <Border Grid.Row="0"
+                    Margin="10"
+                    Padding="10"
+                    StrokeShape="RoundRectangle 40,100,40,100"
+                    StrokeThickness="0"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource FondTexteJauneJour}, Dark={StaticResource FondTexteJauneNuit}}">
+                    <Grid ColumnDefinitions="*,*,*">
+                        <Button Grid.Column="0" Style="{StaticResource buttonHome}" Text="←"  Clicked="LowerLevelClicked"/>
+                        <Label Grid.Column="1"
+                            Text="{Binding LvAI, Converter={StaticResource LevelToString}}"
+                            HorizontalOptions="Center"
+                            FontSize="Medium"
+                            TextColor="{AppThemeBinding Light={StaticResource TexteFonceJour}, Dark={StaticResource TexteFonceNuit}}"/>
+                        <Button Grid.Column="2" Style="{StaticResource buttonHome}" Text="→" Clicked="UpperLevelClicked"/>
+                    </Grid>
+                    
+                </Border>
+
+                <Image x:Name="ImagePlayer2" Source="{Binding SelectedCharacter2}" Grid.Row="1" Margin="10" />
+                <Border Style="{StaticResource borderButtonHome}" Grid.Row="2">
+                    <Button Style="{StaticResource buttonHome}" Text="Changer perso" Clicked="ChangeCharacter2Clicked"/>
+                </Border>
+            </Grid>
+
+        </Grid>
+    </Grid>
+</ContentPage>

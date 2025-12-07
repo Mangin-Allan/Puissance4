@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:views="clr-namespace:Puissance4App.Views"
+             x:Class="Puissance4App.Pages.Regles"
+             Title="Regles"
+             BackgroundColor="{AppThemeBinding Light={StaticResource FondAppliJour}, Dark={StaticResource FondAppliNuit}}"
+             Shell.NavBarIsVisible="False">
+             
+    <Grid RowDefinitions="*,Auto,2*,Auto" Padding="20">
+
+        <views:Logo Grid.Row="0"/>
+        <views:Retour Grid.Row="0"/>
+
+
+        <Border StrokeThickness="0"
+                StrokeShape="RoundRectangle 10"
+                BackgroundColor="{AppThemeBinding Light={StaticResource FondTexteRougeJour}, Dark={StaticResource FondTexteRougeNuit}}"
+                Padding="15"
+                Margin="0,0,0,10"
+                Grid.Row="1">
+            <Label 
+                Text="Règles du Jeu"
+                HorizontalTextAlignment="Center"
+                FontSize="30"
+                FontAttributes="Bold"
+                TextColor="{AppThemeBinding Light={StaticResource TexteClairJour}, Dark={StaticResource TexteClairNuit}}"/>
+        </Border>
+
+        <ScrollView Grid.Row="2">
+            <Border StrokeThickness="1"
+                    Stroke="{AppThemeBinding Light={StaticResource TexteFonceJour}, Dark={StaticResource TexteFonceNuit}}"
+                    StrokeShape="RoundRectangle 15"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource TexteClairJour}, Dark={StaticResource TexteClairNuit}}"
+                    Padding="15"
+                    Margin="0,0,0,10">
+
+                <Label FontSize="18"
+                       TextColor="{AppThemeBinding Light={StaticResource TexteFonceJour}, Dark={StaticResource TexteFonceNuit}}"
+                       LineBreakMode="WordWrap"
+                       Text="Règles du Puissance 4 (Classique)&#10;&#10;
+                       Ce jeu se joue à 2 joueurs sur un plateau 6x7.&#10;
+                       Chaque joueur a des jetons rouges ou jaunes.&#10;
+                       À tour de rôle, les joueurs placent un jeton dans une colonne.&#10;
+                       Le premier qui aligne 4 jetons consécutifs (horizontalement, verticalement ou diagonalement) gagne.
+                       &#10;&#10;Règles du Puissance 4 Évolution&#10;
+                       - Chaque joueur joue une couleur au hasard à chaque tour.&#10;
+                       - Le premier qui aligne 4 jetons de la même couleur gagne, peu importe la couleur qu'il joue."/>
+            </Border>
+        </ScrollView>
+
+        <Border StrokeThickness="0"
+                StrokeShape="RoundRectangle 10"
+                BackgroundColor="{AppThemeBinding Light={StaticResource FondTexteJauneJour}, Dark={StaticResource FondTexteJauneNuit}}"
+                Padding="15"
+                Grid.Row="3">
+            <Label 
+                Text="Par Damien Ballerat, Allan Mangin et Malo Leloup"
+                TextColor="{AppThemeBinding Light={StaticResource TexteFonceJour}, Dark={StaticResource TexteFonceNuit}}"
+                FontSize="14"
+                HorizontalTextAlignment="Center"/>
+        </Border>
+
+    </Grid>
+</ContentPage>

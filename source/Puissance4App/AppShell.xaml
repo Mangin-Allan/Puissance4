@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="Puissance4App.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:Puissance4App"
+    xmlns:pages="clr-namespace:Puissance4App.Pages"
+    Shell.FlyoutBehavior="Flyout"
+    Title="Puissance4App">
+
+    <ShellContent
+        Title="PageDebut"
+        ContentTemplate="{DataTemplate pages:PageDebut}"
+        Route="PageDebut" />
+
+    <ShellContent
+        Title="Home Page"
+        Route="HomePage"
+        ContentTemplate="{DataTemplate pages:HomePage}"/>
+
+    <ShellContent
+        Title="GrilleJeu"
+        ContentTemplate="{DataTemplate pages:GrilleJeu}"
+        Route="GrilleJeu" />
+    
+    <ShellContent
+        Title="Regles"
+        ContentTemplate="{DataTemplate pages:Regles}"
+        Route="Regles" />
+    <ShellContent
+        Title="Credit"
+        ContentTemplate="{DataTemplate pages:Credit}"
+        Route="Credit" />
+
+    <ShellContent
+        Title="PageChoixPartie"
+        ContentTemplate="{DataTemplate pages:PageChoixPartie}"
+        Route="PageChoixPartie" />
+    
+    <ShellContent
+        Title="SelectGameMode"
+        ContentTemplate="{DataTemplate pages:SelectGameMode}"
+        Route="SelectGameMode" />
+    
+    <ShellContent
+        Title="SelectCharacter"
+        ContentTemplate="{DataTemplate pages:SelectCharacter}"
+        Route="SelectCharacter" />
+
+    <ShellContent
+        Title="SelectPseudo"
+        Route="SelectPseudo"
+        ContentTemplate="{DataTemplate pages:SelectPseudo}"/>
+
+    <ShellContent
+        Title="SelectPseudoEtIA"
+        Route="SelectPseudoEtIA"
+        ContentTemplate="{DataTemplate pages:SelectPseudoEtIA}"/>
+
+    <ShellContent
+        Title="EndGame"
+        ContentTemplate="{DataTemplate pages:EndGame}"
+        Route="EndGame" />
+
+    <ShellContent
+        Title="Score"
+        ContentTemplate="{DataTemplate pages:Score}"
+        Route="Score" />
+
+    <ShellContent
+        Title="VictoryPage"
+        ContentTemplate="{DataTemplate pages:VictoryPage}"
+        Route="VictoryPage" />
+
+
+
+</Shell>

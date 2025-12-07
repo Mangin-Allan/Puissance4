@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:views="clr-namespace:Puissance4App.Views"
+             xmlns:converters="clr-namespace:Puissance4App.Converters"
+             xmlns:layouts="clr-namespace:Puissance4App.Resources.Layouts"
+             x:Class="Puissance4App.Pages.GrilleJeu"
+             Title="GrilleJeu"
+             BackgroundColor="{AppThemeBinding Light={StaticResource FondAppliJour}, Dark={StaticResource FondAppliNuit}}"
+             x:Name="root"
+             Shell.NavBarIsVisible="False">
+    <ContentPage.Resources>
+        <converters:PieceToColorConverter x:Key="PieceToColor" Color2="{AppThemeBinding Light={StaticResource FondTexteRougeJour}, Dark={StaticResource FondTexteRougeNuit}}" Color1="{AppThemeBinding Light={StaticResource FondTexteJauneJour}, Dark={StaticResource FondTexteJauneNuit}}"></converters:PieceToColorConverter>
+        <converters:BoxToColorConverter x:Key="BoxToColor" Color2="{AppThemeBinding Light={StaticResource FondTexteRougeJour}, Dark={StaticResource FondTexteRougeNuit}}" Color1="{AppThemeBinding Light={StaticResource FondTexteJauneJour}, Dark={StaticResource FondTexteJauneNuit}}" ColorEmpty="{AppThemeBinding Light={StaticResource TexteClairJour}, Dark={StaticResource TexteClairNuit}}"></converters:BoxToColorConverter>
+        <converters:BoxToPlayerConverter x:Key="BoxToPlayer" TextPlayer1="1" TextPlayer2="2" TextEmpty="0"></converters:BoxToPlayerConverter>
+
+        <ResourceDictionary>
+            <x:Double x:Key="verticalSpacing">10</x:Double>
+            <x:Double x:Key="horizontalSpacing">10</x:Double>
+            <DataTemplate x:Key="cellTemplate">
+                <Grid BackgroundColor="{Binding Converter={StaticResource BoxToColor}}">
+                    <Button Text="{Binding Converter={StaticResource BoxToPlayer}}"
+                        BackgroundColor="{Binding Converter={StaticResource BoxToColor}}"
+                        TextColor="Black"
+                        FontSize="Medium"
+                        HorizontalOptions="Fill"
+                        VerticalOptions="Fill"
+                        Clicked="GridClicked"/>
+                    
+                </Grid>
+            </DataTemplate>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    
+    <!-- Les images de jouers deverons être binder -->
+    <Grid RowDefinitions="Auto,*,Auto" Padding="20">
+
+        <views:Logo
+            Grid.Row="0"
+            x:Name="test"
+            />
+        <Button
+            ImageSource="pausebtn.png"
+            Grid.Row="0"
+            HorizontalOptions="End"
+            Clicked="PauseClicked"
+            HeightRequest="100"/>
+
+
+        <Grid ColumnDefinitions="*,4*,*" RowDefinitions="Auto,*" Grid.Row="1">
+            <Grid Grid.Row="1" Grid.Column="0"
+                    RowDefinitions="auto,*">
+                <Grid Grid.Row="0"
+                        ColumnDefinitions="auto,*"
+                        RowDefinitions="auto,auto"
+                        Opacity="0"
+                        x:Name="Player1Display">
+                    <Label Grid.Column="0" Grid.Row="0" Text="C'est votre tour"></Label>
+                    <Label Grid.Column="0" Grid.Row="1" Text="Pièce à jouer : "/>
+                    <Label Grid.Column="1" Grid.Row="1"
+                        BackgroundColor="{Binding Player1, Converter={StaticResource PieceToColor}}"
+                        TextColor="Black"
+                        FontSize="Medium"
+                        HeightRequest="30"
+                        WidthRequest="30"/>
+                </Grid>
+
+                <Image Source="{Binding Player1Image}" Grid.Row="1"/>
+
+            </Grid>
+            
+            
+            
+            <layouts:BoardLayout
+                Grid.Column="1"
+                Grid.Row="1"
+                BindableLayout.ItemsSource="{Binding Pm.Board.FlatBoard}"
+                BindableLayout.ItemTemplate="{StaticResource cellTemplate}" 
+                NbColumns="{Binding Pm.Board.numberColumns}"
+                NbRows="{Binding Pm.Board.numberRow}"
+                HorizontalSpacing="10"
+                VerticalSpacing="10"
+                BackgroundColor="Blue"
+                HorizontalOptions="Center" VerticalOptions="Center"
+                Padding="10" Margin="100"/>
+
+            <Border Style="{StaticResource borderButtonHome}"
+                Grid.Column="1"
+                Grid.Row="1"
+                Background="#E5000000"
+                x:Name="PauseMenu"
+                IsVisible="False">
+                <Grid RowDefinitions="auto,*,*,*" Padding="20,0,20,0">
+                    <Label Text="Pause" 
+                           Grid.Row="0" 
+                           TextColor="{AppThemeBinding Light={StaticResource TexteClairJour}, Dark={StaticResource TexteClairNuit}}"
+                           HorizontalOptions="Center"
+                           FontFamily="ChicleRegular"
+                           FontSize="50"
+                           Margin="0,10,0,30"></Label>
+
+                    <Border Style="{StaticResource borderButtonHome}" Grid.Row="1" >
+                        <Button Style="{StaticResource buttonHome}" Text="Reprendre" Clicked="ResumeClicked"></Button>
+                    </Border>
+                    <Border Style="{StaticResource borderButtonHome}" Grid.Row="2">
+                        <Button Style="{StaticResource buttonHome2}" Text="Règles" Clicked="RulesClicked"></Button>
+                    </Border>
+                    <Border Style="{StaticResource borderButtonHome}" Grid.Row="3">
+                        <Button Style="{StaticResource buttonHome}" Text="Enregister et quiter" Clicked="SaveClicked"></Button>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource borderButtonHome}"
+                Grid.Column="1"
+                Grid.Row="1"
+                Background="#E5000000"
+                x:Name="VictoryMenu"
+                IsVisible="False">
+                <Grid RowDefinitions="auto,auto,*,*" Padding="20,0,20,0">
+
+                    <Label Text="{Binding Winner, StringFormat='Le joueur {0} a gagné !!!'}"
+                           Grid.Row="0"
+                           TextColor="{AppThemeBinding Light={StaticResource TexteClairJour}, Dark={StaticResource TexteFonceNuit}}"
+                            HorizontalOptions="Center"
+                            FontFamily="ChicleRegular"
+                            FontSize="50"/>
+                    <Label Text="{Binding Points, StringFormat='Points : {0}'}"
+                       Grid.Row="1"
+                       TextColor="{AppThemeBinding Light={StaticResource TexteClairJour}, Dark={StaticResource TexteFonceNuit}}"
+                        HorizontalOptions="Center"
+                        FontFamily="ChicleRegular"
+                        FontSize="50"/>
+                    <Border Style="{StaticResource borderButtonHome}" Grid.Row="3">
+                        <Button Style="{StaticResource buttonHome}" Text="Continuer" Clicked="ContinueClicked"></Button>
+                    </Border>
+                </Grid>
+            </Border>
+
+
+
+            <Grid Grid.Column="2" Grid.Row="1"
+                RowDefinitions="auto,*">
+                <Grid Grid.Row="0"
+                        ColumnDefinitions="auto,*"
+                        RowDefinitions="auto,auto"
+                        Opacity="0"
+                        x:Name="Player2Display">
+                    <Label Grid.Column="0" Grid.Row="0" Text="C'est votre tour"></Label>
+                    <Label Grid.Column="0" Grid.Row="1" Text="Pièce à jouer : "/>
+                    <Label Grid.Column="1" Grid.Row="1"
+                        BackgroundColor="{Binding Player2, Converter={StaticResource PieceToColor}}"
+                        TextColor="Black"
+                        FontSize="Medium"
+                        HeightRequest="30"
+                        WidthRequest="30"/>
+                </Grid>
+
+                <Image Source="{Binding Player2Image}" Grid.Row="1"/>
+
+            </Grid>
+
+
+        </Grid>
+    </Grid>
+ 
+
+
+
+</ContentPage>

@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" >
+    <Style TargetType="Border" x:Key="borderButtonHome">
+        <Setter Property="StrokeThickness" Value="7" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 20,20,20,20" />
+        <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource TexteFonceJour}, Dark={StaticResource TexteFonceNuit}}" />
+        <Setter Property="Margin" Value="0,0,0,50" />
+        <Setter Property="HorizontalOptions" Value="Fill" />
+        <Setter Property="MaximumWidthRequest" Value="1000" />
+
+    </Style>
+    <Style TargetType="Button" x:Key="buttonHome">
+        <Setter Property="FontSize" Value="50" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource TexteFonceJour}, Dark={StaticResource TexteFonceNuit}}"/>
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource FondTexteJauneJour}, Dark={StaticResource FondTexteJauneNuit}}" />
+        <Setter Property="TextColor" Value="Black" />
+        <Setter Property="FontFamily" Value="ChicleRegular" />
+    </Style>
+    <Style TargetType="Button" x:Key="buttonHome2">
+        <Setter Property="FontSize" Value="50" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource TexteFonceJour}, Dark={StaticResource TexteFonceNuit}}"/>
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource FondTexteRougeJour}, Dark={StaticResource FondTexteRougeNuit}}" />
+        <Setter Property="TextColor" Value="Black" />
+        <Setter Property="FontFamily" Value="ChicleRegular" />
+    </Style>
+    <Style x:Key="CircularImageButtonBorder" TargetType="Border">
+        <Setter Property="StrokeThickness" Value="5" />
+        <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource TexteFonceJour}, Dark={StaticResource TexteFonceNuit}}" />
+        <Setter Property="HeightRequest" Value="200" />
+        <Setter Property="WidthRequest" Value="200" />
+        <Setter Property="StrokeShape" Value="Ellipse" />
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="HorizontalOptions" Value="Center" />
+        <Setter Property="VerticalOptions" Value="Center" />
+        <Setter Property="Margin" Value="20" />
+    </Style>
+
+    <Style x:Key="CircularImageButton" TargetType="ImageButton">
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="Aspect" Value="AspectFill" />
+        <Setter Property="HorizontalOptions" Value="Fill" />
+        <Setter Property="VerticalOptions" Value="Fill" />
+    </Style>
+
+
+
+    <Style TargetType="Image" x:Key="CircularImage">
+        <Setter Property="Aspect" Value="Fill" />
+        <Setter Property="HorizontalOptions" Value="Fill" />
+        <Setter Property="VerticalOptions" Value="Fill" />
+    </Style>
+
+</ResourceDictionary>

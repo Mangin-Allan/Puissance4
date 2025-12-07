@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Puissance4App.Views.Retour">
+
+    <Border 
+        StrokeThickness="7"
+        StrokeShape="Ellipse"
+        Stroke="{AppThemeBinding Light={StaticResource TexteFonceJour}, Dark={StaticResource TexteFonceNuit}}"
+        HorizontalOptions="Start" 
+        VerticalOptions="Center"
+        Margin="20,0,0,0">
+
+        <Button
+            Text="←"
+            WidthRequest="100"
+            HeightRequest="100"
+            FontSize="110"
+            TextColor="{AppThemeBinding Light={StaticResource TexteFonceJour}, Dark={StaticResource TexteFonceNuit}}"
+            BackgroundColor="{AppThemeBinding Light={StaticResource FondTexteJauneJour}, Dark={StaticResource FondTexteJauneNuit}}"
+            Clicked="OnReturnClicked"
+            FontFamily="ChicleRegular" />
+    </Border>
+
+</ContentView>

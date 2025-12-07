@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:views="clr-namespace:Puissance4App.Views"
+             x:Class="Puissance4App.Pages.HomePage"
+             Shell.NavBarIsVisible="False"
+             Title="HomePage">
+
+
+
+    <Grid RowDefinitions="*,2*,auto"
+              BackgroundColor="{AppThemeBinding Light={StaticResource FondAppliJour}, Dark={StaticResource FondAppliNuit}}">
+        <views:Logo Grid.Row="0"/>
+        <views:Retour Grid.Row="0"/>
+        <ScrollView Grid.Row="1"
+                                 VerticalOptions="Center">
+            <VerticalStackLayout>
+                <Border Style="{StaticResource borderButtonHome}">
+                    <Button Style="{StaticResource buttonHome}" Text="Partie" Clicked="OnGameClicked"></Button>
+                </Border>
+                <Border Style="{StaticResource borderButtonHome}" >
+                    <Button Style="{StaticResource buttonHome2}" Text="Règles" Clicked="OnRulesClicked"></Button>
+                </Border>
+                <Border Style="{StaticResource borderButtonHome}">
+                    <Button Style="{StaticResource buttonHome}" Text="Scores" Clicked="OnScoresClicked"></Button>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+        <Grid Grid.Row="2" RowDefinitions="auto" HeightRequest="30">
+            <Image x:Name="Copyright" Source="copyright.png" Grid.Row="0" WidthRequest="60" HeightRequest="30" HorizontalOptions="Start" />
+            <Button  ImageSource="credit.png" Grid.Row="1" WidthRequest="60" HeightRequest="30" HorizontalOptions="End" BackgroundColor="{AppThemeBinding Light={StaticResource FondAppliJour}, Dark={StaticResource FondAppliNuit}}" Clicked="OnCreditClicked"/>
+        </Grid>
+    </Grid>
+</ContentPage>

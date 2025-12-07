@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:converters="clr-namespace:Puissance4App.Converters"
+             x:Class="Puissance4App.Pages.Score"
+             xmlns:views="clr-namespace:Puissance4App.Views"
+             Title="Score"
+             BackgroundColor="{AppThemeBinding Light={StaticResource FondAppliJour}, Dark={StaticResource FondAppliNuit}}"
+             x:Name="groot"
+             Shell.NavBarIsVisible="False">
+    <ContentPage.Resources>
+        <converters:ScoreTypeToColorConverter x:Key="ScoreTypeToColor" ColorHighScore="{AppThemeBinding Light={StaticResource FondTexteRougeJour}, Dark={StaticResource FondTexteRougeNuit}}" ColorLastScore="{AppThemeBinding Light={StaticResource FondTexteJauneJour}, Dark={StaticResource FondTexteJauneNuit}}"></converters:ScoreTypeToColorConverter>
+    </ContentPage.Resources>
+    <Grid RowDefinitions="Auto,*" ColumnDefinitions="Auto,*,Auto" Padding="20">
+        <views:Logo
+            Grid.Row="0"
+            Grid.Column="1"
+            HeightRequest="100"/>
+        <views:Retour Grid.Row="0"/>
+
+        <ScrollView Grid.Row="1" Grid.Column="1" VerticalScrollBarVisibility="Always">
+            <VerticalStackLayout Spacing="20" Padding="0,0,0,50">
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="20" Margin="0,10,0,10">
+                    <Border Style="{StaticResource borderButtonHome}" MaximumHeightRequest="143">
+                        <Button Style="{StaticResource buttonHome2}" Text="Meilleurs Scores" MaximumHeightRequest="80" Clicked="HishScoreClicked"/>
+                    </Border>
+                    <Border Style="{StaticResource borderButtonHome}" MaximumHeightRequest="143">
+                        <Button Style="{StaticResource buttonHome}" Text="Derniers Scores" MaximumHeightRequest="80" Clicked="LastScoreClicked"/>
+                    </Border>
+                </HorizontalStackLayout>
+
+                
+                <VerticalStackLayout x:Name="lesScores">
+                    <CollectionView ItemsSource="{Binding }" x:Name="colletionScore">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource borderButtonHome} ">
+                                    <!--<HorizontalStackLayout x:Name="scorelist" Padding="10" BackgroundColor="{AppThemeBinding Light={StaticResource FondTexteRougeJour}, Dark={StaticResource FondTexteRougeNuit}}">-->
+                                    <HorizontalStackLayout x:Name="scorelist" Padding="10" BackgroundColor="{Binding ScoreTypeProprety,Source={x:Reference groot},Converter={StaticResource ScoreTypeToColor}}">
+                                        <Label Text="{Binding Player , StringFormat='{0} :'}" FontFamily="ChicleRegular" FontSize="30" TextColor="{AppThemeBinding Light={StaticResource TexteFonceJour}, Dark={StaticResource TexteFonceNuit}}"/>
+                                        <Label Text="{Binding Points, StringFormat=' {0} -'}" FontFamily="ChicleRegular" FontSize="30" TextColor="{AppThemeBinding Light={StaticResource TexteFonceJour}, Dark={StaticResource TexteFonceNuit}}"/>
+                                        <Label Text="{Binding Date, StringFormat=' {0:d}'}" FontFamily="ChicleRegular" FontSize="30" TextColor="{AppThemeBinding Light={StaticResource TexteFonceJour}, Dark={StaticResource TexteFonceNuit}}"/>
+                                    </HorizontalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+                
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

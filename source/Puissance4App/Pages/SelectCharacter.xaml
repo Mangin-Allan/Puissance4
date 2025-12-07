@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"  
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"  
+             x:Class="Puissance4App.Pages.SelectCharacter"  
+             xmlns:views="clr-namespace:Puissance4App.Views"  
+             Title="SelectCharacter"  
+             BackgroundColor="{AppThemeBinding Light={StaticResource FondAppliJour}, Dark={StaticResource FondAppliNuit}}"
+             Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+        <Grid RowDefinitions="*,2*">
+            <views:Logo Grid.Row="0"/>
+            <views:Retour  Grid.Row="0"/>
+
+            <Border Stroke="{AppThemeBinding Light={StaticResource TexteFonceJour}, Dark={StaticResource TexteFonceNuit}}" 
+                    StrokeThickness="5" 
+                    StrokeShape="RoundRectangle 15,15,15,15"
+                    Margin="20,0,20,0"
+                    Grid.Row="1">
+                <Grid ColumnDefinitions="*,*,*"
+                      RowDefinitions="100,*,auto"
+                      BackgroundColor="{AppThemeBinding Light={StaticResource FondTexteRougeJour}, Dark={StaticResource FondTexteRougeNuit}}">
+
+                    <Label Text="Choisissez votre personnage"
+                           FontSize="30"
+                           Grid.Column="1"
+                           HorizontalTextAlignment="Center"
+                           TextColor="{AppThemeBinding Light={StaticResource TexteClairJour}, Dark={StaticResource TexteClairNuit}}"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           FontAttributes="Bold"
+                           FontFamily="ChicleRegular"/>
+
+                    <!-- Ligne 1 -->
+                    <Border Style="{StaticResource CircularImageButtonBorder}" Grid.Row="1" Grid.Column="0">
+                        <ImageButton Style="{StaticResource CircularImageButton}"
+                                     Source="allan.png"
+                                     CommandParameter="allan.png"
+                                     Clicked="ChooseCharacterClicked" 
+                                     WidthRequest="100"/>
+                    </Border>
+
+                    <Border Style="{StaticResource CircularImageButtonBorder}" Grid.Row="1" Grid.Column="1">
+                        <ImageButton Style="{StaticResource CircularImageButton}"
+                                     Source="malo.png"
+                                     CommandParameter="malo.png"
+                                     Clicked="ChooseCharacterClicked" 
+                                     WidthRequest="150"/>
+                    </Border>
+
+                    <Border Style="{StaticResource CircularImageButtonBorder}" Grid.Row="1" Grid.Column="2">
+                        <ImageButton Style="{StaticResource CircularImageButton}"
+                                     Source="damien.png"
+                                     CommandParameter="damien.png"
+                                     Clicked="ChooseCharacterClicked"
+                                     WidthRequest="150"/>
+                    </Border>
+
+                    <!-- Ligne 2 -->
+                    <Border Style="{StaticResource CircularImageButtonBorder}" Grid.Row="2" Grid.Column="0">
+                        <ImageButton Style="{StaticResource CircularImageButton}"
+                                     Source="profesora.png"
+                                     CommandParameter="profesora.png"
+                                     Clicked="ChooseCharacterClicked" 
+                                     WidthRequest="130"/>
+                    </Border>
+
+                    <Border Style="{StaticResource CircularImageButtonBorder}" Grid.Row="2" Grid.Column="1">
+                        <ImageButton Style="{StaticResource CircularImageButton}"
+                                     Source="avatarfeminin.png"
+                                     CommandParameter="avatarfeminin.png"
+                                     Clicked="ChooseCharacterClicked" 
+                                     WidthRequest="140"/>
+                    </Border>
+
+                    <Border Style="{StaticResource CircularImageButtonBorder}" Grid.Row="2" Grid.Column="2">
+                        <ImageButton Style="{StaticResource CircularImageButton}"
+                                     Source="darksalmon.png"
+                                     CommandParameter="darksalmon.png"
+                                     Clicked="ChooseCharacterClicked" 
+                                     WidthRequest="180"/>
+                    </Border>
+
+                </Grid>
+            </Border>
+        </Grid>
+    </ScrollView>
+</ContentPage>

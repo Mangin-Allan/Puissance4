@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Puissance4App.Resources.Styles.CouleurPuissance4">
+
+
+
+    <!-- Couleur en mode jour -->
+
+    <Color x:Key="FondAppliJour">#FFF3E0</Color>
+    <Color x:Key="FondTexteRougeJour">#D32F2F</Color>
+    <Color x:Key="FondTexteJauneJour">#FFC107</Color>
+    <Color x:Key="TexteClairJour">White</Color>
+    <Color x:Key="TexteFonceJour">Black</Color>
+
+
+
+
+    <!-- Couleur en mode nuit -->
+
+    <Color x:Key="FondAppliNuit">#11111F</Color>
+    <Color x:Key="FondTexteRougeNuit">#A32F2F</Color>
+    <Color x:Key="FondTexteJauneNuit">#BB9005</Color>
+    <Color x:Key="TexteClairNuit">Black</Color>
+    <Color x:Key="TexteFonceNuit">#CCCCCC</Color>
+
+    <SolidColorBrush x:Key="FondTexteRouge" Color="{AppThemeBinding Light={StaticResource FondTexteRougeJour}, Dark={StaticResource FondTexteRougeNuit}}"/>
+
+
+</ResourceDictionary>

@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Puissance4App.Pages.Credit"
+             xmlns:views="clr-namespace:Puissance4App.Views"
+             Shell.NavBarIsVisible="False"
+             Title="Credit">
+
+    <Grid
+        BackgroundColor="{AppThemeBinding Light={StaticResource FondAppliJour}, Dark={StaticResource FondAppliNuit}}"
+        RowDefinitions="*,2*,Auto">
+
+
+        <Grid Grid.Row="0" />
+        <views:Logo Grid.Row="0"/>
+        <views:Retour Grid.Row="0"/>
+
+
+        <ScrollView Grid.Row="1" VerticalOptions="Fill" Margin="10">
+            <VerticalStackLayout>
+
+
+                <Label 
+                    TextColor="{AppThemeBinding Light={StaticResource TexteFonceJour}, Dark={StaticResource TexteFonceNuit}}"
+                    FontSize="Title"
+                    Text="Crédits"
+                    VerticalOptions="Center" 
+                    HorizontalOptions="Center" />
+
+                <Grid Margin="20,10" ColumnDefinitions="*">
+                    <Border
+                        Stroke="{AppThemeBinding Light={StaticResource FondTexteJauneJour}, Dark={StaticResource FondTexteJauneNuit}}"
+                        StrokeThickness="4"
+                        StrokeShape="RoundRectangle 100,40,100,40"
+                        Background="{AppThemeBinding Light={StaticResource TexteClairJour}, Dark={StaticResource TexteClairNuit}}"
+                        Padding="16,8">
+                        <Label Padding="195,0,0,0"
+                               VerticalOptions="Center"
+                               TextColor="{AppThemeBinding Light={StaticResource TexteFonceJour}, Dark={StaticResource TexteFonceNuit}}">
+                            <Label.Text>
+                                Damien BALLERAT
+Damien le basketteur raté est un des développeurs de ce projet.
+                            </Label.Text>
+                        </Label>
+                    </Border>
+
+                    <Border
+                        Stroke="{AppThemeBinding Light={StaticResource FondTexteJauneJour}, Dark={StaticResource FondTexteJauneNuit}}"
+                        StrokeThickness="5"
+                        StrokeShape="Ellipse"
+                        Background="White"
+                        Padding="16,8"
+                        HorizontalOptions="Start"
+                        WidthRequest="200"
+                        HeightRequest="200">
+                        <AbsoluteLayout Margin="-16,-8,0,0">
+                            <Image Source="damien.png" WidthRequest="195"/>
+                        </AbsoluteLayout>
+                    </Border>
+                </Grid>
+
+
+                <Grid Margin="20,10" ColumnDefinitions="*">
+                    <Border
+                        Stroke="{AppThemeBinding Light={StaticResource FondTexteRougeJour}, Dark={StaticResource FondTexteRougeNuit}}"
+                        StrokeThickness="4"
+                        StrokeShape="RoundRectangle 40,100,40,100"
+                        Background="{AppThemeBinding Light={StaticResource TexteClairJour}, Dark={StaticResource TexteClairNuit}}"
+                        Padding="16,8">
+                        <Label Padding="0,0,195,0"
+                               VerticalOptions="Center"
+                               TextColor="{AppThemeBinding Light={StaticResource TexteFonceJour}, Dark={StaticResource TexteFonceNuit}}">
+                            <Label.Text>
+                                Malo LELOUP
+Malo le bodybuilder dopé est un des développeurs de ce projet.
+                            </Label.Text>
+                        </Label>
+                    </Border>
+
+                    <Border
+                        Stroke="{AppThemeBinding Light={StaticResource FondTexteRougeJour}, Dark={StaticResource FondTexteRougeNuit}}"
+                        StrokeThickness="5"
+                        StrokeShape="Ellipse"
+                        Background="White"
+                        Padding="16,8"
+                        HorizontalOptions="End"
+                        WidthRequest="200"
+                        HeightRequest="200">
+                        <AbsoluteLayout Margin="-16,-8,0,0">
+                            <Image Source="malo.png" WidthRequest="195"/>
+                        </AbsoluteLayout>
+                    </Border>
+                </Grid>
+
+
+                <Grid Margin="20,10" ColumnDefinitions="*">
+                    <Border
+                        Stroke="{AppThemeBinding Light={StaticResource FondTexteJauneJour}, Dark={StaticResource FondTexteJauneNuit}}"
+                        StrokeThickness="4"
+                        StrokeShape="RoundRectangle 100,40,100,40"
+                        Background="{AppThemeBinding Light={StaticResource TexteClairJour}, Dark={StaticResource TexteClairNuit}}"
+                        Padding="16,8">
+                        <Label Padding="195,0,0,0"
+                               VerticalOptions="Center"
+                               TextColor="{AppThemeBinding Light={StaticResource TexteFonceJour}, Dark={StaticResource TexteFonceNuit}}">
+                            <Label.Text>
+                                Allan MANGIN
+Allan le seul développeur qui n'est pas une fraude, il est le seul à avoir fait du code propre.
+                            </Label.Text>
+                        </Label>
+                    </Border>
+
+                    <Border
+                        Stroke="{AppThemeBinding Light={StaticResource FondTexteJauneJour}, Dark={StaticResource FondTexteJauneNuit}}"
+                        StrokeThickness="5"
+                        StrokeShape="Ellipse"
+                        Background="White"
+                        Padding="16,8"
+                        HorizontalOptions="Start"
+                        WidthRequest="200"
+                        HeightRequest="200">
+                        <AbsoluteLayout Margin="-16,-8,0,0">
+                            <Image Source="allan.png" WidthRequest="195"/>
+                        </AbsoluteLayout>
+                    </Border>
+                </Grid>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Border
+            Grid.Row="2"
+            Stroke="{AppThemeBinding Light={StaticResource FondTexteJauneJour}, Dark={StaticResource FondTexteJauneNuit}}"
+            StrokeThickness="4"
+            BackgroundColor="{AppThemeBinding Light={StaticResource TexteClairJour}, Dark={StaticResource TexteClairNuit}}"
+            HorizontalOptions="Fill">
+            <Label
+                Text="Copyright Puissance4 Evolution"
+                TextColor="{AppThemeBinding Light={StaticResource TexteFonceJour}, Dark={StaticResource TexteFonceNuit}}"
+                VerticalOptions="Center"
+                HorizontalOptions="Center" />
+        </Border>
+    </Grid>
+
+</ContentPage>
