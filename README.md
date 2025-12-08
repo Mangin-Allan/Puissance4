@@ -1,5 +1,5 @@
 Le jeu du puissance 4
 
-codéveloppeur :
+codéveloppeur : \
 Leloup Malo \
 Ballerat Damien
